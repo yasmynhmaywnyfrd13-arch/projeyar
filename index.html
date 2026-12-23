@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پروژه‌یار | پروژه‌های دانشجویی، فایل‌های آفیس و خدمات فنی</title>
+<meta name="description" content="انجام پروژه‌های دانشجویی نرم‌افزار، تهیه‌ی فایل‌های پاورپوینت و ورد و خدمات فنی سیستم با قیمت مناسب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f7; --surface:#ffffff; --ink:#1b2a41; --muted:#56657d;
+  --line:#d5ddea; --accent:#2f5bff; --accent-ink:#ffffff; --hi:#ffd166;
+  --del:#c23b3b; --add:#1f7a4d; --code-bg:#1b2a41; --code-ink:#e8eefc;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1727; --surface:#17223a; --ink:#e8eefc; --muted:#9db0cf;
+    --line:#2a3a5c; --accent:#7b9bff; --accent-ink:#0f1727; --hi:#ffd166;
+    --del:#ff8f8f; --add:#6fe3a5; --code-bg:#0a101d; --code-ink:#e8eefc;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1727; --surface:#17223a; --ink:#e8eefc; --muted:#9db0cf;
+  --line:#2a3a5c; --accent:#7b9bff; --accent-ink:#0f1727; --hi:#ffd166;
+  --del:#ff8f8f; --add:#6fe3a5; --code-bg:#0a101d; --code-ink:#e8eefc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Vazirmatn",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h1,h2,h3{line-height:1.5}
+h2{font-size:1.9rem;font-weight:800;margin-bottom:12px}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:36px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;text-decoration:none;font-size:1.1rem}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;color:var(--muted);font-size:.95rem}
+nav a:hover{color:var(--ink)}
+.theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:.85rem}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:72px 0 48px}
+.hero h1{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;margin-bottom:18px}
+.hero h1 mark{background:linear-gradient(transparent 58%,var(--hi) 58%);color:inherit}
+.hero p{color:var(--muted);max-width:46ch;margin-bottom:28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--accent);font:inherit;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.code{direction:ltr;text-align:left;background:var(--code-bg);color:var(--code-ink);border-radius:14px;overflow:hidden;font-family:Consolas,Menlo,monospace;font-size:.88rem;line-height:1.8}
+.code .top{display:flex;gap:7px;padding:11px 14px;border-bottom:1px solid #ffffff22;align-items:center;font-size:.78rem;color:#9db0cf}
+.code .top i{width:10px;height:10px;border-radius:50%;background:#ffffff33;display:block}
+.code pre{padding:16px 18px;white-space:pre-wrap}
+.code .d{color:#ff8f8f;background:#ff8f8f1a;display:block}
+.code .a{color:#6fe3a5;background:#6fe3a51a;display:block}
+.code .c{color:#9db0cf}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
+.panel.accent{border-color:var(--accent);border-width:2px}
+.panel h3{font-size:1.2rem;margin-bottom:6px}
+.panel p.sub{color:var(--muted);font-size:.93rem;margin-bottom:14px}
+.panel ul{list-style:none}
+.panel li{padding:9px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+.panel li span{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.price{margin-top:14px;padding-top:12px;border-top:2px solid var(--line);color:var(--muted)}
+.price b{color:var(--accent);font-size:1.1rem}
+.note{margin-top:18px;color:var(--muted);font-size:.9rem}
+
+/* portfolio */
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.work{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/10;display:grid;place-items:center;font-weight:800;color:#fff;font-size:1.1rem}
+.work:nth-child(1) .thumb{background:#2f5bff}
+.work:nth-child(2) .thumb{background:#1f7a4d}
+.work:nth-child(3) .thumb{background:#b4541a}
+.work div.b{padding:16px 18px}
+.work h3{font-size:1.02rem}
+.work p{color:var(--muted);font-size:.9rem}
+.tags{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:.78rem;border:1px solid var(--line);border-radius:99px;padding:0 10px;color:var(--muted)}
+
+.works:has(.feature){grid-template-columns:1fr}
+.feature{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+.shots{display:flex;gap:14px}
+.shots img{height:min(340px,60vw);width:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 6px 18px #0000001f}
+.feature.web{grid-template-columns:1fr}
+.feature.web .shots img{height:auto;width:calc(50% - 7px);aspect-ratio:8/5;object-fit:cover}
+.kind{display:inline-block;font-size:.8rem;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:0 10px;margin-bottom:8px}
+.feature.docs .shots{align-items:flex-start}
+.feature.docs .shots a{width:calc(33.333% - 10px)}
+.feature.docs .shots img{width:100%;height:auto;aspect-ratio:auto;object-fit:initial}
+.feature.gfx .shots{flex-wrap:wrap}
+.feature.gfx .shots a{width:calc(50% - 7px)}
+.feature.gfx .shots img{width:100%;height:auto;aspect-ratio:auto;object-fit:initial}
+.feature.gfx .shots a.banner{width:100%}
+.feature.gfx .shots a.banner img{width:min(100%,473px)}
+.shots a{display:block}
+.direct{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 26px}
+.direct h3{font-size:1.05rem}
+.direct .sub{color:var(--muted);font-size:.9rem;margin-bottom:8px}
+.direct ul{list-style:none}
+.direct li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:9px 0;border-top:1px solid var(--line)}
+.direct li b{min-width:52px}
+.direct a.id{font-weight:700;color:var(--accent);text-decoration:none;font-family:Consolas,Menlo,monospace}
+.mini{font:inherit;font-size:.82rem;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:0 10px;cursor:pointer;text-decoration:none}
+.mini:hover{border-color:var(--accent)}
+footer a{text-decoration:none;color:var(--accent)}
+.btn.demo{margin-top:16px;padding:7px 18px;font-size:.92rem}
+.fb h3{font-size:1.2rem;margin-bottom:6px}
+.fb p{color:var(--muted);font-size:.95rem}
+
+/* about + contact */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.about .lead{margin-bottom:20px}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 48px 18px 0;margin-bottom:0}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:.95rem}
+.steps li:not(:last-child)::after{content:"";position:absolute;right:15px;top:38px;bottom:4px;width:2px;background:var(--line)}
+.steps b{display:block}
+.steps span{color:var(--muted);font-size:.93rem}
+form{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:500;font-size:.95rem}
+input,select,textarea{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.err{color:var(--del);font-size:.85rem;min-height:1.2em}
+#status{font-size:.92rem;min-height:1.4em}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.9rem;text-align:center}
+
+@media (max-width:820px){
+  .hero,.about,.works,.feature{grid-template-columns:1fr}
+  .shots{overflow-x:auto}
+  nav a.hide{display:none}
+  section{padding:52px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">پروژه‌یار</a>
+    <nav aria-label="منوی اصلی">
+      <a class="hide" href="#services">خدمات</a>
+      <a class="hide" href="#works">نمونه‌کارها</a>
+      <a class="hide" href="#how">نحوه کار</a>
+      <a href="#contact">تماس</a>
+      <button class="theme" id="themeBtn" type="button" aria-label="تغییر حالت روشن/تاریک">تیره/روشن</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>پروژه و فایل‌های درسی‌تون رو <mark>مرتب و به‌موقع</mark> تحویل بگیرید</h1>
+      <p>دانشجوی نرم‌افزار؛ انجام پروژه‌های درسی، تهیه‌ی فایل‌های پاورپوینت و ورد، و خدمات فنی سیستم با قیمت مناسب.</p>
+      <div class="btns">
+        <a class="btn primary" href="#contact">ثبت درخواست</a>
+        <a class="btn ghost" href="#works">دیدن نمونه‌کارها</a>
+      </div>
+    </div>
+    <div class="code" aria-hidden="true">
+      <div class="top"><i></i><i></i><i></i><span>&nbsp;review.py</span></div>
+<pre><span class="c"># بازبینی کد: یک اشکال رایج</span>
+<span class="d">- for i in range(1, len(items)):</span>
+<span class="a">+ for i in range(len(items)):</span>
+      total += items[i]
+<span class="c"># آیتم اول نادیده گرفته می‌شد</span></pre>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>خدمات</h2>
+      <p class="lead">قیمت‌ها نقطه‌ی شروع است؛ قیمت نهایی بسته به حجم کار و زمان تحویل توافق می‌شه.</p>
+      <div class="services">
+        <div class="panel accent">
+          <h3>انجام پروژه‌های دانشجویی</h3>
+          <p class="sub">پروژه‌های میان‌ترم و پایان‌ترم رشته‌ی نرم‌افزار.</p>
+          <ul>
+            <li>طراحی وب (HTML, CSS, JS)</li>
+            <li>برنامه‌نویسی (Python, C#, Java و...)</li>
+            <li>پایگاه داده (طراحی و کوئری SQL)</li>
+            <li>گزارش و مستندات پروژه</li>
+          </ul>
+          <p class="price">شروع قیمت از <b>۲۰۰ هزار</b> تومان</p>
+        </div>
+        <div class="panel">
+          <h3>پاورپوینت، ورد و فایل‌های آفیس</h3>
+          <p class="sub">تهیه و مرتب‌سازی فایل‌های درسی و اداری.</p>
+          <ul>
+            <li>طراحی اسلایدهای پاورپوینت</li>
+            <li>تایپ و قالب‌بندی فایل ورد (فهرست، شماره صفحه، ارجاع‌دهی)</li>
+            <li>فایل اکسل و جدول‌های محاسباتی</li>
+            <li>تبدیل فرمت و ویرایش فایل‌ها</li>
+          </ul>
+          <p class="price">شروع قیمت از <b>۱۵۰ هزار</b> تومان</p>
+        </div>
+        <div class="panel">
+          <h3>طراحی گرافیک</h3>
+          <p class="sub">بنر، پوستر و طراحی ظاهر اپ و سایت.</p>
+          <ul>
+            <li>طراحی بنر و پوستر تبلیغاتی</li>
+            <li>طراحی لوگو و هویت بصری</li>
+            <li>طراحی رابط کاربری اپ و وب (UI)</li>
+            <li>ویرایش و روتوش تصویر</li>
+          </ul>
+          <p class="price">شروع قیمت از <b>۲۰۰ هزار</b> تومان</p>
+        </div>
+        <div class="panel">
+          <h3>خدمات فنی سیستم</h3>
+          <p class="sub">نصب و عیب‌یابی نرم‌افزار روی لپ‌تاپ و کامپیوتر.</p>
+          <ul>
+            <li>نصب نرم‌افزارهای برنامه‌نویسی و محیط توسعه</li>
+            <li>رفع خطا و کندی برنامه‌ها</li>
+            <li>نصب و راه‌اندازی ویندوز و درایورها</li>
+          </ul>
+          <p class="price">شروع قیمت از <b>۱۵۰ هزار</b> تومان</p>
+        </div>
+      </div>
+      <p class="note">طراحی سایت برای کسب‌وکارها (معرفی، فروشگاهی ساده، نمونه‌کار) هم انجام می‌شه؛ برای قیمت پیام بدید.</p>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <h2>نمونه‌کارها</h2>
+      <p class="lead">چند نمونه از کارهای انجام‌شده.</p>
+      <div class="works">
+        <article class="feature">
+          <div class="shots">
+          <img src="images/lingualeaf-splash.png" alt="صفحه‌ی شروع اپ LinguaLeaf" width="205" height="366" loading="lazy">
+          <img src="images/lingualeaf-login.png" alt="صفحه‌ی ورود اپ" width="197" height="357" loading="lazy">
+          <img src="images/lingualeaf-home.png" alt="صفحه‌ی اصلی اپ با هدف روزانه و بخش‌های آموزشی" width="200" height="361" loading="lazy">
+          </div>
+          <div class="fb">
+            <span class="kind">اپ موبایل</span>
+            <h3>اپ آموزش زبان انگلیسی (LinguaLeaf)</h3>
+            <p>اپلیکیشن موبایل برای یادگیری زبان انگلیسی که با جاوا نوشته شده؛ شامل صفحه‌ی شروع، ورود و ثبت‌نام، و صفحه‌ی اصلی با هدف روزانه‌ی لغات و بخش‌های واژگان، گرامر، شنیداری و آزمون.</p>
+            <div class="tags"><span>Java</span><span>Mobile App</span><span>UI Design</span></div>
+          </div>
+        </article>
+        <article class="feature web">
+          <div class="shots">
+            <img src="images/leadpage-hero.jpg" alt="بخش اصلی صفحه‌ی LeadPage با تصویر پس‌زمینه و دکمه‌ها" width="960" height="600" loading="lazy">
+            <img src="images/leadpage-services.jpg" alt="بخش خدمات و ویژگی‌ها در صفحه‌ی LeadPage" width="960" height="600" loading="lazy">
+          </div>
+          <div class="fb">
+            <span class="kind">طراحی وب</span>
+            <h3>صفحه‌ی معرفی شرکت (LeadPage)</h3>
+            <p>طراحی صفحه‌ی معرفی با HTML و CSS؛ شامل منوی بالا، بخش اصلی با تصویر پس‌زمینه، درباره ما، ویژگی‌ها، خدمات، قیمت‌گذاری، نمونه‌کارها و اعضای تیم.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>Landing Page</span></div>
+            <a class="btn ghost demo" href="demo/leadpage/index.html" target="_blank" rel="noopener">مشاهده‌ی نمونه‌ی زنده</a>
+          </div>
+        </article>
+        <article class="feature web docs">
+          <div class="shots">
+            <a href="images/docs-cover.jpg" target="_blank" rel="noopener"><img src="images/docs-cover.jpg" alt="جلد گزارش پژوهشی درباره‌ی دستور ALTER TABLE" width="800" height="1131" loading="lazy"></a>
+            <a href="images/docs-flow.jpg" target="_blank" rel="noopener"><img src="images/docs-flow.jpg" alt="صفحه‌ی دارای جدول و نمودار مراحل اجرای دستور" width="800" height="1131" loading="lazy"></a>
+            <a href="images/docs-table.jpg" target="_blank" rel="noopener"><img src="images/docs-table.jpg" alt="صفحه‌ی دارای کد، جدول و توضیح در گزارش" width="800" height="1131" loading="lazy"></a>
+          </div>
+          <div class="fb">
+            <span class="kind">تحقیق و گزارش</span>
+            <h3>گزارش پژوهشی: دستور ALTER TABLE در SQL Server</h3>
+            <p>گزارش ۳۳ صفحه‌ای با جلد طراحی‌شده، فهرست مطالب، مثال‌های کد، جدول‌ها و نمودارهای آموزشی، بخش خطاهای رایج و فهرست منابع. برای بزرگ‌تر دیدن، روی هر صفحه کلیک کنید.</p>
+            <div class="tags"><span>تحقیق</span><span>SQL Server</span><span>قالب‌بندی</span></div>
+          </div>
+        </article>
+        <article class="feature web gfx">
+          <div class="shots">
+            <a href="images/gfx-bank-app.jpg" target="_blank" rel="noopener"><img src="images/gfx-bank-app.jpg" alt="طراحی رابط کاربری اپ بانکداری موبایل" width="1219" height="619" loading="lazy"></a>
+            <a href="images/gfx-music-app.jpg" target="_blank" rel="noopener"><img src="images/gfx-music-app.jpg" alt="طراحی رابط کاربری اپ پخش موسیقی" width="1049" height="592" loading="lazy"></a>
+            <a class="banner" href="images/gfx-banner.jpg" target="_blank" rel="noopener"><img src="images/gfx-banner.jpg" alt="بنر تبلیغاتی فروش ویژه‌ی زیورآلات" width="473" height="149" loading="lazy"></a>
+          </div>
+          <div class="fb">
+            <span class="kind">طراحی گرافیک</span>
+            <h3>طراحی رابط کاربری و بنر تبلیغاتی</h3>
+            <p>طراحی صفحه‌های یک اپ بانکداری و یک اپ پخش موسیقی با پالت رنگی مشخص، و یک بنر تبلیغاتی فروشگاهی. برای بزرگ‌تر دیدن، روی هر تصویر کلیک کنید.</p>
+            <div class="tags"><span>Illustrator</span><span>UI Design</span><span>Banner</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap about">
+      <div>
+        <h2>نحوه کار</h2>
+        <p class="lead">از ثبت درخواست تا تحویل، مراحل کار از اول مشخصه.</p>
+        <ol class="steps">
+          <li><b>ثبت درخواست</b><span>موضوع، توضیحات و مهلت تحویل رو از فرم یا پیام‌رسان بفرستید.</span></li>
+          <li><b>اعلام قیمت و زمان</b><span>بعد از بررسی، قیمت و زمان تحویل رو اعلام می‌کنم.</span></li>
+          <li><b>توافق و شروع کار</b><span>با تأیید شما و پرداخت پیش‌پرداخت، کار شروع می‌شه.</span></li>
+          <li><b>ارسال نسخه‌ی اولیه</b><span>در حین کار، نسخه‌ی اولیه رو می‌فرستم تا نظرتون رو بگید.</span></li>
+          <li><b>تحویل نهایی</b><span>فایل‌های کامل تحویل داده می‌شه و ایرادهای جزئی رایگان رفع می‌شه.</span></li>
+        </ol>
+      </div>
+      <div id="contact">
+        <h2>تماس</h2>
+        <form id="form" novalidate data-tg="Addmin_ProjeYar" data-eitaa="Addmin_ProjeYar">
+          <label>نام
+            <input id="name" autocomplete="name">
+            <span class="err" id="e-name"></span></label>
+          <label>موضوع
+            <select id="topic">
+              <option>انجام پروژه‌ی دانشجویی</option>
+              <option>پاورپوینت، ورد یا فایل آفیس</option>
+              <option>طراحی گرافیک (بنر، پوستر، لوگو، UI)</option>
+              <option>خدمات فنی سیستم</option>
+              <option>طراحی سایت برای کسب‌وکار</option>
+            </select></label>
+          <label>توضیح درخواست
+            <textarea id="msg"></textarea>
+            <span class="err" id="e-msg"></span></label>
+          <div class="btns">
+            <button class="btn primary" type="button" data-ch="tg">ارسال در تلگرام</button>
+            <button class="btn ghost" type="button" data-ch="eitaa">ارسال در ایتا</button>
+            <button class="btn ghost" type="button" data-ch="tgweb">باز کردن در وب تلگرام</button>
+          </div>
+          <p id="status" role="status"></p>
+          <div id="preview" hidden>
+            <textarea id="out" readonly rows="4" aria-label="متن پیام آماده‌ی ارسال"></textarea>
+            <button class="btn ghost demo" type="button" id="copyBtn">کپی متن</button>
+          </div>
+        </form>
+        <div class="direct">
+          <h3>پیام مستقیم</h3>
+          <p class="sub">نخواستید فرم رو پر کنید؟ مستقیم پیام بدید.</p>
+          <ul>
+            <li><b>تلگرام</b>
+              <a class="id" dir="ltr" href="https://t.me/Addmin_ProjeYar" target="_blank" rel="noopener">@Addmin_ProjeYar</a>
+              <a class="mini" href="https://web.telegram.org/k/#@Addmin_ProjeYar" target="_blank" rel="noopener">وب تلگرام</a>
+              <button class="mini" type="button" data-copy="@Addmin_ProjeYar">کپی آیدی</button></li>
+            <li><b>ایتا</b>
+              <a class="id" dir="ltr" href="https://eitaa.com/Addmin_ProjeYar" target="_blank" rel="noopener">@Addmin_ProjeYar</a>
+              <button class="mini" type="button" data-copy="@Addmin_ProjeYar">کپی آیدی</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="y"></span> پروژه‌یار. همه‌ی حقوق محفوظ است. · تلگرام و ایتا: <a dir="ltr" href="https://t.me/Addmin_ProjeYar" target="_blank" rel="noopener">@Addmin_ProjeYar</a></footer>
+
+<script>
+(function(){
+  document.getElementById("y").textContent = new Date().getFullYear();
+
+  var root = document.documentElement;
+  document.getElementById("themeBtn").addEventListener("click", function(){
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.hasAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+  });
+
+  var form = document.getElementById("form");
+  var TG = form.dataset.tg, EITAA = form.dataset.eitaa;   // آیدی‌ها از data-tg و data-eitaa تگ form خوانده می‌شوند
+  var status = document.getElementById("status");
+  var preview = document.getElementById("preview");
+  var out = document.getElementById("out");
+
+  // کپی متن: اول Clipboard API، در صورت نبود یا خطا روش قدیمی
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return Promise.reject();
+  }
+  function legacyCopy(){
+    try{ out.focus(); out.select(); out.setSelectionRange(0, out.value.length); return document.execCommand("copy"); }
+    catch(e){ return false; }
+  }
+
+  function send(channel){
+    var name = document.getElementById("name").value.trim();
+    var msg = document.getElementById("msg").value.trim();
+    var topic = document.getElementById("topic").value;
+    document.getElementById("e-name").textContent = name ? "" : "نامتون رو وارد کنید.";
+    document.getElementById("e-msg").textContent = msg.length >= 10 ? "" : "درخواست رو حداقل در یک جمله توضیح بدید.";
+    if(!name || msg.length < 10){ return; }
+
+    var text = "سلام، من " + name + " هستم.\nموضوع: " + topic + "\n" + msg;
+    var app = {tg: "تلگرام", tgweb: "وب تلگرام", eitaa: "ایتا"}[channel];
+    var url = {tg: "https://t.me/" + TG, tgweb: "https://web.telegram.org/k/#@" + TG, eitaa: "https://eitaa.com/" + EITAA}[channel];
+
+    out.value = text;
+    preview.hidden = false;
+
+    // کپی و باز کردن چت، هر دو داخل همان کلیک انجام می‌شوند تا مرورگر مسدود نکند
+    var copied = copyText(text);
+    window.open(url, "_blank", "noopener");
+
+    copied.then(function(){
+      status.textContent = "متن پیام کپی شد و " + app + " باز شد. در چت، متن را paste کنید و ارسال را بزنید.";
+    }, function(){
+      status.textContent = legacyCopy()
+        ? "متن پیام کپی شد و " + app + " باز شد. در چت، متن را paste کنید و ارسال را بزنید."
+        : app + " باز شد. متن زیر را کپی کنید و در چت بفرستید.";
+    });
+  }
+
+  form.addEventListener("submit", function(e){ e.preventDefault(); });
+  form.querySelectorAll("[data-ch]").forEach(function(b){
+    b.addEventListener("click", function(){ send(b.getAttribute("data-ch")); });
+  });
+  document.querySelectorAll("[data-copy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var t = b.getAttribute("data-copy"), old = b.textContent;
+      var done = function(){ b.textContent = "کپی شد ✓"; setTimeout(function(){ b.textContent = old; }, 1500); };
+      copyText(t).then(done, function(){ out.value = t; if(legacyCopy()) done(); });
+    });
+  });
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    copyText(out.value).then(function(){ status.textContent = "متن کپی شد."; },
+      function(){ status.textContent = legacyCopy() ? "متن کپی شد." : "متن را انتخاب و کپی کنید."; });
+  });
+})();
+</script>
+</body>
+</html>
